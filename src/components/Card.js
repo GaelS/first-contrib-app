@@ -4,10 +4,12 @@ import { ago } from 'time-ago';
 function Footer({ language, timestamps, stars }) {
   return (
     <div className="card-footer">
-      <div> <span className="noshrink star">★</span> {stars}</div>
+      <div>
+        <span className="noshrink star">★</span> {stars}
+      </div>
       <div className="noshrink">{language}</div>
       {timestamps.map(({ label, value }) => (
-        <div className="noshrink timestamp">
+        <div key={label} className="noshrink timestamp">
           {`${label} ${ago(value)}`}
         </div>
       ))}
@@ -17,26 +19,27 @@ function Footer({ language, timestamps, stars }) {
 
 function Labels({ labels }) {
   const labelsNodes = labels.map(({ id, name, color }) => {
-    const textShadow = `0 0 0.2em #${color},0 0 0.2em #${color},0 0 0.2em #${color}`;
-    const animation = Math.random() > 0.5
-      ? `flickering ${Math.random() * 3}s infinite; animation-delay: ${Math.ceil(Math.random() * 10)}s`
-      : '';
+    const textShadow = `0 0 0.2em #${color}, 0 0 0.2em #${color}, 0 0 0.2em #${color}`;
+    const animation =
+      Math.random() > 0.5
+        ? `flickering ${Math.random() * 3}s infinite; animation-delay: ${Math.ceil(Math.random() * 10)}s`
+        : '';
 
     return (
-      <div key={id} className="label" style={{ color, textShadow, animation }}>
+      <div
+        key={id}
+        className="label"
+        style={{ color: `#${color}`, textShadow, animation }}
+      >
         {name}
       </div>
     );
   });
 
-  return (
-    <div className="card-labels">
-      {labelsNodes}
-    </div>
-  );
+  return <div className="card-labels">{labelsNodes}</div>;
 }
 
-export default function({
+export default function Card({
   repositoryUrl,
   name,
   issueUrl,
@@ -58,6 +61,7 @@ export default function({
         <a
           href={repositoryUrl}
           target="_blank"
+          rel="noopener noreferrer"
           title={`Go to ${name} repository`}
         >
           <h2>{name}</h2>
@@ -67,7 +71,12 @@ export default function({
         <div className="card-container">
           <div>
             <h1 className="card-title-issue">
-              <a href={issueUrl} target="_blank" title="Go to the issue">
+              <a
+                href={issueUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Go to the issue"
+              >
                 {title}
               </a>
             </h1>
