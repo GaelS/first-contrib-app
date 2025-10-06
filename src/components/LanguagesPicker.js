@@ -1,7 +1,8 @@
 import React from 'react';
 
+// List of programming languages
 const languages = {
-  javascript: 'Javascript',
+  javascript: 'JavaScript',
   go: 'Go',
   c: 'C',
   css: 'CSS',
@@ -11,21 +12,31 @@ const languages = {
   ruby: 'Ruby',
 };
 
-export default ({ updateLanguage, language }) => (
-  <div className="language-pickers">
-    {Object.entries(languages).map(([id, lang], index) => (
-      <React.Fragment>
-        <a
-          className={`language-picker ${id === language && 'active'}`}
-          title="Search issues in project written in javascript"
-          id={id}
-          key={id}
-          onClick={e => updateLanguage(e.target.id)}
-        >
-          {lang}
-        </a>
-        {index < 7 && <span className="separator">{' // '}</span>}
-      </React.Fragment>
-    ))}{' '}
-  </div>
-);
+const LanguagePicker = ({ updateLanguage, language }) => {
+  return (
+    <div className="language-pickers">
+      {Object.entries(languages).map(([id, lang], index) => {
+        const isActive = id === language;
+
+        return (
+          <span key={id}>
+            <a
+              className={`language-picker ${isActive ? 'active' : ''}`}
+              title={`Search issues in project written in ${lang}`}
+              id={id}
+              role="button" // accessibility improvement
+              onClick={(e) => updateLanguage(e.target.id)}
+            >
+              {lang}
+            </a>
+            {index < Object.keys(languages).length - 1 && (
+              <span className="separator">{' // '}</span>
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+export default LanguagePicker;
