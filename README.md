@@ -51,4 +51,12 @@ Feel free to open PR or submit issues :)
 
 MIT.
 
+## HOW TO CONTRIBUTE TO THE PROJECT.
+1. fork the repository
+2. clone the reository to you local machine
+3. create a new branch from the repository that is cloned to your local machine.
+4. make changes and commit them to the repository.
+5. push the changes.
+6. open the pull request for merging.
+
  
