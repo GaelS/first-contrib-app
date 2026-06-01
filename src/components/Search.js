@@ -4,15 +4,24 @@ import LanguagesPicker from './LanguagesPicker';
 import Results from './Results';
 
 const PLACEHOLDER = 'search issues...';
+const SORT_OPTIONS = [
+  { value: 'stars-desc', label: 'Most stars' },
+  { value: 'stars-asc', label: 'Fewest stars' },
+  { value: 'updated-desc', label: 'Recently updated' },
+  { value: 'created-desc', label: 'Newest' },
+];
 
 class Search extends React.Component {
   state = { placeholder: PLACEHOLDER, value: '', dirty: false };
 
+  resolveQuery = () => (this.state.dirty ? this.state.value : this.props.query);
+
   submitSearchEvent = event => {
     if (event.key === 'Enter') {
       this.props.search({
-        query: this.state.dirty ? this.state.value : this.props.query,
+        query: this.resolveQuery(),
         language: this.props.language,
+        sort: this.props.sort,
       });
     }
   };
@@ -33,7 +42,7 @@ class Search extends React.Component {
   };
 
   render() {
-    const { search, query, language } = this.props;
+    const { search, query, language, sort } = this.props;
     return (
       <React.Fragment>
         <div id="search-bar">
@@ -53,15 +62,28 @@ class Search extends React.Component {
             type="button"
             id="search-button"
             value="GO!"
-            onClick={() => search({ query: this.state.value , language})}
+            onClick={() =>
+              search({ query: this.resolveQuery(), language, sort })}
           />
+          <select
+            id="sort-picker"
+            value={sort}
+            onChange={e =>
+              search({ query: this.resolveQuery(), language, sort: e.target.value })}
+          >
+            {SORT_OPTIONS.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
           <LanguagesPicker
             updateLanguage={language =>
-              search({ query: this.state.value, language })}
+              search({ query: this.resolveQuery(), language, sort })}
             language={language}
           />
         </div>
-        <Results query={query} language={language} />
+        <Results query={query} language={language} sort={sort} />
       </React.Fragment>
     );
   }

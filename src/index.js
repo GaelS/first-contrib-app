@@ -13,28 +13,32 @@ function getParams(location) {
   return {
     query: searchParams.get('query') || '',
     language: searchParams.get('language') || '',
+    sort: searchParams.get('sort') || 'stars-desc',
   };
 }
 
-function getSearchParamsURL({ query, language }) {
+function getSearchParamsURL({ query, language, sort }) {
   const searchParams = new URLSearchParams();
   searchParams.set('query', query);
   searchParams.set('language', language);
+  searchParams.set('sort', sort);
   return searchParams.toString();
 }
 
 function search({ location, history }) {
-  return function({ query, language }) {
-    const { query: oldQuery, language: oldLanguage } = getParams(
+  return function({ query, language, sort }) {
+    const { query: oldQuery, language: oldLanguage, sort: oldSort } = getParams(
       location.search,
     );
     const updatedQuery = query || oldQuery;
     const updatedLanguage = language || oldLanguage;
+    const updatedSort = sort || oldSort;
 
     history.push(
       `?${getSearchParamsURL({
         query: updatedQuery,
         language: updatedLanguage,
+        sort: updatedSort,
       })}`,
     );
   };
@@ -42,20 +46,15 @@ function search({ location, history }) {
 
 class App extends React.Component {
   render() {
-    const { query, language } = this.state;
     return (
       <Router>
         <React.Fragment>
           <Route
             path="/"
             render={({ location, history }) => {
-              const { query, language } = getParams(location);
+              const { query, language, sort } = getParams(location);
               return (
-                <MainApp
-                  query={query}
-                  language={language}
-                  search={search({ location, history })}
-                />
+                <MainApp query={query} language={language} sort={sort} search={search({ location, history })} />
               );
             }}
           />
