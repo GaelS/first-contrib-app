@@ -8,10 +8,10 @@ import { client } from './graphqlQuery';
 //Override fragment for preact
 React.Fragment = 'x-fragment';
 
-export default function({ disclaimerOpen, search, query, language }) {
+export default function({ disclaimerOpen, search, query, language, sort }) {
   return (
     <ApolloProvider client={client}>
-      <Search search={search} query={query} language={language} />
+      <Search search={search} query={query} language={language} sort={sort} />
     </ApolloProvider>
   );
 }

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Query } from 'react-apollo';
-import orderBy from 'lodash.orderby';
 import flatten from 'lodash.flatten';
 
 import Card from './Card';
@@ -30,14 +29,14 @@ function formatData(data) {
     issues.length && acc.push(issues);
     return acc;
   }, []);
-  const orderedIssues = orderBy(flatten(trial), 'createdAt', 'desc');
+  const orderedIssues = flatten(trial);
   let cursor = data.search.edges[data.search.edges.length - 1].cursor;
   return { issues: orderedIssues, cursor };
 }
 
-export default ({ query, language }) => {
+export default ({ query, language, sort = 'stars-desc' }) => {
   let lastCursor;
-  const queryVar = `${query} sort:stars-desc language:"${language}"`;
+  const queryVar = `${query} sort:${sort} language:"${language}"`;
   return (
     <Query
       query={GET_ISSUES}
